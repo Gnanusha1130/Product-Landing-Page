@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features | SuperGadget X</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    let features = JSON.parse(localStorage.getItem('features')) || [
+      "Voice-controlled smart assistant",
+      "Seamless multi-device sync",
+      "24-hour battery backup",
+      "AI-powered recommendations"
+    ];
+
+    function renderFeatures() {
+      let list = document.getElementById("featureList");
+      list.innerHTML = "";
+      features.forEach((f, i) => {
+        let li = document.createElement("li");
+        li.textContent = f;
+        let btn = document.createElement("button");
+        btn.textContent = "❌";
+        btn.onclick = () => { features.splice(i,1); saveFeatures(); };
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+    function addFeature() {
+      let input = document.getElementById("featureInput");
+      if(input.value.trim() !== "") {
+        features.push(input.value);
+        input.value="";
+        saveFeatures();
+      }
+    }
+    function saveFeatures() {
+      localStorage.setItem('features', JSON.stringify(features));
+      renderFeatures();
+    }
+    window.onload = renderFeatures;
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Features</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="signup.html">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Product Highlights</h2>
+      <ul id="featureList"></ul>
+      <input type="text" id="featureInput" placeholder="Add new feature">
+      <button onclick="addFeature()">Add Feature</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SuperGadget Inc. All rights reserved.</p>
+  </footer>
+</body>
+</html>
